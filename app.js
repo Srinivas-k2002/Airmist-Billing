@@ -1,5 +1,6 @@
 const COMPANY = {
   name: 'Airmist Cooling Solution',
+  address: '18, Sathya Street, Venkatapuram, Coimbatore - 641025',
   phone: '9025121935',
   email: 'airmistcooling@gmail.com'
 };
@@ -68,7 +69,7 @@ function switchView(viewName) {
   const viewId = viewName === 'invoice-editor' ? 'quote-editor' : viewName;
   document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === `${viewId}-view`));
   document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.view === (viewName === 'invoice-editor' ? 'invoices' : viewName)));
-  const labels = { dashboard: 'Overview', quotes: 'Quotes', invoices: 'Billing', customers: 'Customers', 'quote-editor': 'New quote', 'invoice-editor': 'New billing' };
+  const labels = { dashboard: 'Overview', quotes: 'Quotes', invoices: 'Billing', customers: 'Customers', 'quote-editor': 'New quote', 'invoice-editor': 'New bill' };
   document.getElementById('current-section').textContent = labels[viewName] || 'Overview';
   if (viewName === 'quote-editor' || viewName === 'invoice-editor') resetQuoteForm(viewName === 'invoice-editor' ? 'invoice' : 'quote');
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -203,7 +204,7 @@ function resetQuoteForm(type) {
   document.getElementById('editor-back').dataset.view = isInvoice ? 'invoices' : 'quotes';
   document.getElementById('editor-back').textContent = isInvoice ? '← Back to billing' : '← Back to quotes';
   document.getElementById('editor-eyebrow').textContent = isInvoice ? 'NEW CUSTOMER INVOICE' : 'NEW CUSTOMER ESTIMATE';
-  document.getElementById('editor-title').textContent = isInvoice ? 'Create billing' : 'Create a quote';
+  document.getElementById('editor-title').textContent = isInvoice ? 'Create a bill' : 'Create a quote';
   document.getElementById('editor-description').textContent = isInvoice
     ? 'Add customer and service details to create a bill.'
     : 'Add customer and service details to prepare a professional quote.';
@@ -456,6 +457,8 @@ function createPdfPages(record) {
     context.fillStyle = '#718397';
     context.font = '20px "Segoe UI", Arial, sans-serif';
     context.fillText('Your Comfort. Our Expertise.', margin + 110, 128);
+    context.font = '17px "Segoe UI", Arial, sans-serif';
+    context.fillText(COMPANY.address, margin + 110, 153);
     context.textAlign = 'right';
     context.fillText(COMPANY.phone, pageWidth - margin, 88);
     context.fillText(COMPANY.email, pageWidth - margin, 120);
@@ -728,7 +731,7 @@ function previewDocument(id) {
     <article class="preview-document">
       <div class="document-brand">
         <img src="airmist-icon.png" alt="" class="document-brand-icon">
-        <div class="document-company-name"><strong>${COMPANY.name}</strong><span>Your Comfort. Our Expertise.</span></div>
+        <div class="document-company-name"><strong>${COMPANY.name}</strong><span>Your Comfort. Our Expertise.</span><span class="document-address">${COMPANY.address}</span></div>
         <div class="document-contact">${COMPANY.phone}<br>${COMPANY.email}</div>
       </div>
       <div class="document-title-row"><div><h2>${isQuote ? 'QUOTATION' : 'INVOICE'}</h2><p>Your Comfort. Our Expertise.</p></div></div>

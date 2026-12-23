@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102d4b">
     <title>Airmist Billing</title>
-    <link rel="stylesheet" href="styles.css?v=20261223-2">
+    <link rel="stylesheet" href="styles.css?v=20261223-4">
   </head>
   <body>
     <div class="app-shell">
@@ -17,8 +17,8 @@
         <div class="workspace-label">WORKSPACE</div>
         <nav class="main-nav" aria-label="Main navigation">
           <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
-          <button class="nav-link" data-view="quotes"><span class="nav-icon">▤</span>Quotes<span class="nav-count" id="quote-nav-count">0</span></button>
           <button class="nav-link" data-view="invoices"><span class="nav-icon">▧</span>Billing<span class="nav-count" id="invoice-nav-count">0</span></button>
+          <button class="nav-link" data-view="quotes"><span class="nav-icon">▤</span>Quotes<span class="nav-count" id="quote-nav-count">0</span></button>
           <button class="nav-link" data-view="customers"><span class="nav-icon">♙</span>Customers</button>
         </nav>
         <div class="sidebar-bottom">
@@ -35,7 +35,7 @@
           <div class="breadcrumb"><span>Airmist Cooling Solution</span><span class="crumb-divider">/</span><strong id="current-section">Overview</strong></div>
           <div class="topbar-actions">
             <a class="contact-link" href="tel:9025121935"><span>☎</span> 9025121935</a>
-            <button class="button button-primary button-small" data-action="new-quote"><span class="plus">+</span> Create quote</button>
+            <button class="button button-primary button-small" data-action="new-invoice"><span class="plus">+</span> Create bill</button>
           </div>
         </header>
 
@@ -116,14 +116,14 @@
         <section class="view" id="invoices-view">
           <div class="page-heading">
             <div><p class="eyebrow">CUSTOMER BILLING</p><h1>Billing</h1><p class="subheading">Create invoices directly or convert quotes into bills.</p></div>
-            <button class="button button-primary" data-action="new-invoice"><span class="plus">+</span> Create billing</button>
+            <button class="button button-primary" data-action="new-invoice"><span class="plus">+</span> Create bill</button>
           </div>
           <section class="panel list-panel">
             <div class="list-toolbar"><div><h2>All invoices <span class="subtle-count" id="invoices-count">0</span></h2></div><label class="search-box"><span>⌕</span><input id="invoice-search" type="search" placeholder="Search invoices or customers" aria-label="Search invoices or customers"></label></div>
             <div class="table-wrap">
               <table><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>ISSUED</th><th>AMOUNT</th><th>PAYMENT</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody id="invoices-table"></tbody></table>
             </div>
-            <div class="empty-state" id="invoices-empty" hidden><span class="empty-icon">▧</span><strong>No invoices yet</strong><p>Create a bill directly or convert a quote to get started.</p><button class="button button-primary button-small" data-action="new-invoice">Create billing</button></div>
+            <div class="empty-state" id="invoices-empty" hidden><span class="empty-icon">▧</span><strong>No invoices yet</strong><p>Create a bill directly or convert a quote to get started.</p><button class="button button-primary button-small" data-action="new-invoice">Create bill</button></div>
           </section>
         </section>
 
@@ -203,6 +203,6 @@
       <div id="preview-content"></div>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261223-7"></script>
+    <script src="app.js?v=20261223-11"></script>
   </body>
 </html>

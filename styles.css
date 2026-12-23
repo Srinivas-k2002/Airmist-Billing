@@ -216,6 +216,7 @@ td:first-child { color: #344b61; font-weight: 700; }
 .document-company-name { display: flex; flex-direction: column; gap: 4px; }
 .document-company-name strong { color: #122f4d; font-size: 20px; letter-spacing: .2px; }
 .document-company-name span { color: #78899a; font-size: 9px; letter-spacing: .5px; }
+.document-company-name .document-address { color: #52677b; font-size: 9px; letter-spacing: 0; white-space: nowrap; }
 .document-contact { margin-left: auto; color: #68798a; font-size: 9px; line-height: 1.8; text-align: right; }
 .document-title-row { display: flex; justify-content: center; gap: 15px; margin: 26px 0 21px; text-align: center; }
 .document-title-row h2 { margin: 0 0 6px; color: #152f4a; font-size: 25px; }
@@ -483,11 +484,12 @@ td { font-size: 12px; }
   .preview-header-actions { width: 100%; gap: 7px; }
   .preview-header-actions .table-action { flex: 1 1 auto; min-height: 40px; }
   .preview-document { padding: 22px 14px; }
-  .document-brand { gap: 8px; }
+  .document-brand { flex-wrap: wrap; gap: 8px; }
   .document-brand .document-brand-icon { flex-basis: 40px; width: 40px; height: 40px; }
   .document-company-name strong { font-size: 16px; }
   .document-company-name span { font-size: 10px; }
-  .document-contact { font-size: 10px; overflow-wrap: anywhere; }
+  .document-company-name .document-address { font-size: 8px; }
+  .document-contact { flex: 1 1 calc(100% - 48px); margin-left: 48px; font-size: 10px; overflow-wrap: anywhere; text-align: left; }
   .document-title-row { gap: 8px; }
   .document-title-row h2 { font-size: 21px; }
   .document-title-row p, .document-meta { font-size: 11px; }
