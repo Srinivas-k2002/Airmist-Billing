@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d4b">
+    <title>Airmist Billing</title>
+    <link rel="stylesheet" href="styles.css?v=20261223-2">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Airmist Billing home" data-view="dashboard">
+          <img src="airmist-logo.png" alt="Airmist Cooling Solution">
+          <span class="brand-caption">BILLING DESK</span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-link" data-view="quotes"><span class="nav-icon">▤</span>Quotes<span class="nav-count" id="quote-nav-count">0</span></button>
+          <button class="nav-link" data-view="invoices"><span class="nav-icon">▧</span>Billing<span class="nav-count" id="invoice-nav-count">0</span></button>
+          <button class="nav-link" data-view="customers"><span class="nav-icon">♙</span>Customers</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="company-card">
+            <span class="company-card-icon">A</span>
+            <span><strong>Airmist Cooling</strong><small>Business account</small></span>
+            <span class="online-dot" aria-label="Active"></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Airmist Cooling Solution</span><span class="crumb-divider">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-actions">
+            <a class="contact-link" href="tel:9025121935"><span>☎</span> 9025121935</a>
+            <button class="button button-primary button-small" data-action="new-quote"><span class="plus">+</span> Create quote</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard-view">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">YOUR BUSINESS AT A GLANCE</p>
+              <h1>Good business starts here<span class="title-period">.</span></h1>
+              <p class="subheading">Create clear quotes, keep billing organized, and stay on top of every customer.</p>
+            </div>
+            <div class="today-chip"><span class="today-dot"></span><span id="today-label"></span></div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <div class="metric-heading"><span>Quotes created</span><span class="metric-icon icon-blue">▤</span></div>
+              <strong class="metric-value" id="metric-quotes">0</strong>
+              <span class="metric-footnote">All quotes in your workspace</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading"><span>Invoices</span><span class="metric-icon icon-cyan">▧</span></div>
+              <strong class="metric-value" id="metric-invoices">0</strong>
+              <span class="metric-footnote">Quotes converted to bills</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading"><span>Outstanding</span><span class="metric-icon icon-amber">₹</span></div>
+              <strong class="metric-value" id="metric-outstanding">₹0</strong>
+              <span class="metric-footnote">Unpaid invoice balance</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading"><span>Customers</span><span class="metric-icon icon-green">♙</span></div>
+              <strong class="metric-value" id="metric-customers">0</strong>
+              <span class="metric-footnote">People you've worked with</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel recent-panel">
+              <div class="panel-heading">
+                <div><h2>Recent documents</h2><p>Your latest quotes and invoices</p></div>
+                <button class="text-button" data-view="quotes">View quotes <span>→</span></button>
+              </div>
+              <div id="recent-documents"></div>
+            </section>
+            <aside class="panel quick-panel">
+              <div class="panel-heading"><div><h2>Quick actions</h2><p>Keep work moving</p></div></div>
+              <button class="quick-action" data-action="new-quote">
+                <span class="quick-action-icon quick-blue">＋</span>
+                <span><strong>Create a quote</strong><small>Prepare a customer estimate</small></span><span class="quick-arrow">→</span>
+              </button>
+              <button class="quick-action" data-view="invoices">
+                <span class="quick-action-icon quick-cyan">▧</span>
+                <span><strong>View billing</strong><small>Check invoices and payments</small></span><span class="quick-arrow">→</span>
+              </button>
+              <div class="contact-note">
+                <span class="contact-note-icon">✉</span>
+                <div><strong>Company contact</strong><a href="mailto:airmistcooling@gmail.com">airmistcooling@gmail.com</a></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="quotes-view">
+          <div class="page-heading">
+            <div><p class="eyebrow">ESTIMATES &amp; PROPOSALS</p><h1>Quotes</h1><p class="subheading">Create, share, and convert customer quotes into invoices.</p></div>
+            <button class="button button-primary" data-action="new-quote"><span class="plus">+</span> Create quote</button>
+          </div>
+          <div class="notice-banner"><span class="notice-icon">i</span><span>Quotes are saved in this browser. Share and Notify open an email or WhatsApp draft; the message is sent only after you confirm it. Automatic sending when a quote is created requires a connected email/SMS service.</span></div>
+          <section class="panel list-panel">
+            <div class="list-toolbar"><div><h2>All quotes <span class="subtle-count" id="quotes-count">0</span></h2></div><label class="search-box"><span>⌕</span><input id="quote-search" type="search" placeholder="Search quotes or customers" aria-label="Search quotes or customers"></label></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>QUOTE</th><th>CUSTOMER</th><th>CREATED</th><th>AMOUNT</th><th>STATUS</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody id="quotes-table"></tbody></table>
+            </div>
+            <div class="empty-state" id="quotes-empty" hidden><span class="empty-icon">▤</span><strong>No quotes yet</strong><p>Create your first quote to get started.</p><button class="button button-primary button-small" data-action="new-quote">Create quote</button></div>
+          </section>
+        </section>
+
+        <section class="view" id="invoices-view">
+          <div class="page-heading">
+            <div><p class="eyebrow">CUSTOMER BILLING</p><h1>Billing</h1><p class="subheading">Create invoices directly or convert quotes into bills.</p></div>
+            <button class="button button-primary" data-action="new-invoice"><span class="plus">+</span> Create billing</button>
+          </div>
+          <section class="panel list-panel">
+            <div class="list-toolbar"><div><h2>All invoices <span class="subtle-count" id="invoices-count">0</span></h2></div><label class="search-box"><span>⌕</span><input id="invoice-search" type="search" placeholder="Search invoices or customers" aria-label="Search invoices or customers"></label></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>ISSUED</th><th>AMOUNT</th><th>PAYMENT</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody id="invoices-table"></tbody></table>
+            </div>
+            <div class="empty-state" id="invoices-empty" hidden><span class="empty-icon">▧</span><strong>No invoices yet</strong><p>Create a bill directly or convert a quote to get started.</p><button class="button button-primary button-small" data-action="new-invoice">Create billing</button></div>
+          </section>
+        </section>
+
+        <section class="view" id="customers-view">
+          <div class="page-heading"><div><p class="eyebrow">PEOPLE YOU WORK WITH</p><h1>Customers</h1><p class="subheading">Customer details are collected when you create a quote.</p></div></div>
+          <section class="panel list-panel">
+            <div class="list-toolbar"><div><h2>Customer directory <span class="subtle-count" id="customers-count">0</span></h2></div><label class="search-box"><span>⌕</span><input id="customer-search" type="search" placeholder="Search customers" aria-label="Search customers"></label></div>
+            <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>DOCUMENTS</th><th>TOTAL BILLED</th></tr></thead><tbody id="customers-table"></tbody></table></div>
+            <div class="empty-state" id="customers-empty" hidden><span class="empty-icon">♙</span><strong>No customers yet</strong><p>Add a customer when you create a quote.</p><button class="button button-primary button-small" data-action="new-quote">Create quote</button></div>
+          </section>
+        </section>
+
+        <section class="view" id="quote-editor-view">
+          <div class="page-heading editor-heading">
+            <div><button class="back-button" id="editor-back" data-view="quotes">← Back to quotes</button><p class="eyebrow" id="editor-eyebrow">NEW CUSTOMER ESTIMATE</p><h1 id="editor-title">Create a quote</h1><p class="subheading" id="editor-description">Add customer and service details to prepare a professional quote.</p></div>
+          </div>
+          <form id="quote-form">
+            <div class="editor-grid">
+              <div>
+                <section class="panel form-panel">
+                  <div class="form-section-heading"><span class="section-number">01</span><div><h2>Customer details</h2><p>Who is this quote for?</p></div></div>
+                  <div class="form-grid">
+                    <label class="field full-width"><span>Customer / company name <b>*</b></span><input name="customerName" required maxlength="100" placeholder="e.g. Kumar &amp; Sons"></label>
+                    <label class="field"><span>Email address</span><input name="customerEmail" type="email" maxlength="160" placeholder="customer@example.com"></label>
+                    <label class="field"><span>Phone number</span><input name="customerPhone" type="tel" maxlength="30" placeholder="+91 98765 43210"></label>
+                    <label class="field full-width"><span>Billing address</span><textarea name="customerAddress" rows="2" maxlength="300" placeholder="Street, city, PIN code"></textarea></label>
+                  </div>
+                </section>
+
+                <section class="panel form-panel">
+                  <div class="form-section-heading"><span class="section-number">02</span><div><h2 id="items-heading">Quote items</h2><p>List the services or products included.</p></div></div>
+                  <div class="line-items" id="line-items">
+                    <div class="line-item line-item-head"><span>DESCRIPTION</span><span>QTY</span><span>RATE (₹)</span><span>AMOUNT</span><span></span></div>
+                    <div class="line-item">
+                      <input class="item-description" aria-label="Item description" required maxlength="120" placeholder="e.g. AC installation">
+                      <input class="item-quantity" aria-label="Quantity" type="number" min="1" step="1" value="1" required>
+                      <input class="item-rate" aria-label="Rate in rupees" type="number" min="0" step="0.01" value="" required placeholder="0.00">
+                      <span class="item-amount">₹0.00</span>
+                      <button type="button" class="remove-line" aria-label="Remove item" title="Remove item">×</button>
+                    </div>
+                  </div>
+                  <button type="button" class="add-line-button" id="add-line"><span>+</span> Add item</button>
+                  <div class="totals-box">
+                    <div><span>Subtotal</span><strong id="form-subtotal">₹0.00</strong></div>
+                    <div class="tax-row"><label for="tax-rate">GST / tax (%)</label><input id="tax-rate" type="number" min="0" max="100" step="0.01" value="18"><strong id="form-tax">₹0.00</strong></div>
+                    <div class="grand-total"><span>Total</span><strong id="form-total">₹0.00</strong></div>
+                  </div>
+                </section>
+              </div>
+              <aside class="editor-aside">
+                <section class="panel form-panel">
+                  <div class="form-section-heading"><span class="section-number">03</span><div><h2 id="settings-heading">Quote settings</h2><p id="settings-description">Choose issue and expiry dates.</p></div></div>
+                  <div class="stacked-fields">
+                    <label class="field"><span id="date-label">Quote date <b>*</b></span><input name="quoteDate" type="date" required></label>
+                    <label class="field" id="expiry-field"><span>Valid until</span><input name="validUntil" type="date"></label>
+                    <div class="field"><span>Payment terms</span><p class="payment-terms-copy">Full payment is required; prices are non-negotiable. Please feel free to contact us if you have any questions.</p></div>
+                  </div>
+                </section>
+                <section class="panel company-summary">
+                  <img src="airmist-icon.png" alt="tree" class="summary-logo">
+                  <div><strong>Airmist Cooling Solution</strong><p>Your Comfort. Our Expertise.</p></div>
+                  <div class="summary-divider"></div>
+                  <a href="tel:9025121935">☎ &nbsp;9025121935</a>
+                  <a href="mailto:airmistcooling@gmail.com">✉ &nbsp;airmistcooling@gmail.com</a>
+                </section>
+                <button type="submit" class="button button-primary save-quote-button"><span id="save-document-label">Save quote</span><span>→</span></button>
+                <p class="save-hint">You can preview and share the quote after saving.</p>
+              </aside>
+            </div>
+          </form>
+        </section>
+        <footer class="app-footer"><span>© <span id="year-label"></span> Airmist Cooling Solution</span><span>9025121935 &nbsp;·&nbsp; airmistcooling@gmail.com</span></footer>
+      </main>
+    </div>
+
+    <dialog id="preview-dialog" class="preview-dialog">
+      <div id="preview-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=20261223-7"></script>
+  </body>
+</html>
