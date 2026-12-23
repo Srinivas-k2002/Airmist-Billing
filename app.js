@@ -429,6 +429,7 @@ function wrapCanvasText(context, value, maxWidth) {
 }
 
 function createPdfPages(record) {
+  const renderScale = 2;
   const pageWidth = 1240;
   const pageHeight = 1754;
   const margin = 90;
@@ -443,10 +444,12 @@ function createPdfPages(record) {
 
   function newPage(continued) {
     const canvas = document.createElement('canvas');
-    canvas.width = pageWidth;
-    canvas.height = pageHeight;
+    canvas.width = pageWidth * renderScale;
+    canvas.height = pageHeight * renderScale;
     const context = canvas.getContext('2d');
     if (!context) throw new Error('Your browser could not prepare the PDF page.');
+    context.scale(renderScale, renderScale);
+    context.imageSmoothingQuality = 'high';
     context.fillStyle = '#ffffff';
     context.fillRect(0, 0, pageWidth, pageHeight);
     context.textBaseline = 'top';
@@ -454,7 +457,7 @@ function createPdfPages(record) {
     context.fillStyle = '#102d4b';
     context.font = 'bold 34px "Segoe UI", Arial, sans-serif';
     context.fillText(COMPANY.name, margin + 110, 82);
-    context.fillStyle = '#718397';
+    context.fillStyle = '#53687b';
     context.font = '20px "Segoe UI", Arial, sans-serif';
     context.fillText('Your Comfort. Our Expertise.', margin + 110, 128);
     context.font = '17px "Segoe UI", Arial, sans-serif';
@@ -505,14 +508,14 @@ function createPdfPages(record) {
   context.fillText('Your Comfort. Our Expertise.', pageWidth / 2, 287);
   context.textAlign = 'left';
 
-  context.fillStyle = '#8998a7';
+  context.fillStyle = '#596c7f';
   context.font = 'bold 17px "Segoe UI", Arial, sans-serif';
   context.fillText('BILL TO', margin, 360);
   context.fillStyle = '#344a5f';
   context.font = 'bold 24px "Segoe UI", Arial, sans-serif';
   let billToY = 390;
   billToY = drawCanvasLines(context, record.customerName, margin, billToY, 560, 30, '#344a5f', 'bold 24px "Segoe UI", Arial, sans-serif');
-  context.fillStyle = '#708194';
+  context.fillStyle = '#52677b';
   context.font = '19px "Segoe UI", Arial, sans-serif';
   if (record.customerAddress) billToY = drawCanvasLines(context, record.customerAddress, margin, billToY + 4, 560, 27, '#708194', '19px "Segoe UI", Arial, sans-serif');
   if (record.customerPhone) billToY = drawCanvasLines(context, record.customerPhone, margin, billToY + 4, 560, 27, '#708194', '19px "Segoe UI", Arial, sans-serif');
@@ -521,7 +524,7 @@ function createPdfPages(record) {
   context.fillStyle = '#283f55';
   context.font = 'bold 22px "Segoe UI", Arial, sans-serif';
   context.fillText(record.id, pageWidth - margin, 360);
-  context.fillStyle = '#64778a';
+  context.fillStyle = '#52677b';
   context.font = '19px "Segoe UI", Arial, sans-serif';
   context.fillText(`Date: ${formatDate(record.quoteDate)}`, pageWidth - margin, 396);
   if (record.type === 'quote' && record.validUntil) {
@@ -597,7 +600,7 @@ function createPdfPages(record) {
       context.fillStyle = '#102d4b';
     } else {
       context.font = '20px "Segoe UI", Arial, sans-serif';
-      context.fillStyle = '#64778a';
+      context.fillStyle = '#52677b';
     }
     context.textAlign = 'left';
     context.fillText(label, 790, rowY);
@@ -613,11 +616,11 @@ function createPdfPages(record) {
   context.fillStyle = '#344c63';
   context.font = 'bold 20px "Segoe UI", Arial, sans-serif';
   context.fillText('Payment terms', margin + 18, termsY + 14);
-  context.fillStyle = '#526a7f';
+  context.fillStyle = '#40576b';
   context.font = '19px "Segoe UI", Arial, sans-serif';
   termsLines.forEach((line, lineIndex) => context.fillText(line, margin + 18, termsY + 43 + lineIndex * 27));
 
-  context.fillStyle = '#82909e';
+  context.fillStyle = '#5a6e81';
   context.font = '17px "Segoe UI", Arial, sans-serif';
   context.textAlign = 'center';
   context.fillText(`Thank you for choosing ${COMPANY.name} · ${COMPANY.phone} · ${COMPANY.email}`, pageWidth / 2, pageHeight - 72, contentWidth);
@@ -658,7 +661,7 @@ function buildPdfBlob(record) {
     const pageId = pageIds[index];
     const imageId = pageId + 1;
     const contentId = pageId + 2;
-    const jpegData = canvas.toDataURL('image/jpeg', 0.94).split(',')[1];
+    const jpegData = canvas.toDataURL('image/jpeg', 1).split(',')[1];
     const jpegBytes = Uint8Array.from(atob(jpegData), character => character.charCodeAt(0));
     const content = `q\n595 0 0 842 0 0 cm\n/Im0 Do\nQ\n`;
     const contentBytes = encoder.encode(content);
